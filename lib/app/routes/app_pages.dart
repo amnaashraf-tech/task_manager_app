@@ -5,6 +5,7 @@ import 'package:task_manager/app/modules/authentication/views/logout_view.dart';
 import 'package:task_manager/app/modules/authentication/views/register_view.dart';
 import 'package:task_manager/app/modules/task/views/task_list_view.dart.dart';
 
+
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
 

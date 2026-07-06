@@ -1,9 +1,9 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
+import 'package:task_manager/app/modules/splash/store/splash_store.dart';
 import 'package:task_manager/app/routes/app_pages.dart';
 
 class SplashController extends GetxController {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final SplashStore store = SplashStore();
 
   @override
   void onInit() {
@@ -11,16 +11,15 @@ class SplashController extends GetxController {
     checkUser();
   }
 
-Future<void> checkUser() async {
-  await Future.delayed(
-    const Duration(seconds: 2),
-  );
+  Future<void> checkUser() async {
+    await Future.delayed(
+      const Duration(seconds: 2),
+    );
 
-  if (_auth.currentUser != null) {
-    Get.offAllNamed(Routes.HOME);
-  } else {
-    Get.offAllNamed(Routes.LOGIN);
+    if (store.auth.currentUser != null) {
+      Get.offAllNamed(Routes.HOME);
+    } else {
+      Get.offAllNamed(Routes.LOGIN);
+    }
   }
-}
-
 }

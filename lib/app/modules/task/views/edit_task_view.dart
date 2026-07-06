@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:task_manager/app/data/models/task_model.dart';
+import 'package:task_manager/app/modules/task/controllers/task_controller.dart';
 import 'package:task_manager/app/modules/task/controllers/task_form_controller.dart';
 import 'package:task_manager/app/utils/validators.dart';
 import 'package:task_manager/app/widgets/custom_button.dart';
@@ -11,7 +12,9 @@ class EditTaskView extends GetView<TaskFormController> {
 
   @override
   Widget build(BuildContext context) {
-    final TaskModel task = Get.arguments;
+    final task = Get.find<TaskController>()
+    .selectedTask
+    .value!;
 
     return Scaffold(
       appBar: AppBar(
